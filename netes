@@ -1,0 +1,71 @@
+FROM httpd:latest
+COPY index.html /usr/local/apache2/htdocs/
+
+S
+apiVersion: v1
+kind: Service
+metadata:
+  name: catt
+spec:
+  type: NodePort
+  selector:
+    app: catt
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 30090
+
+
+
+D
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catt
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catt
+  template:
+    metadata:
+      labels:
+        app: catt
+    spec:
+      containers:
+        - name: catt
+          image: catt
+          imagePullPolicy : Never
+          ports:
+          - containerPort: 80
+
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>hello</title>
+    </head>
+    <body>
+        <h1>bye</h1>
+        <p>dcgsdy</p>
+    </body>
+</html>
+
+
+docker build -t catt .
+docker run -d --name c400 -p 8088:80 catt
+1. docker build -t <imagename> .
+2. docker run -d --name <containername> -p 9092:80 <imagename>
+3. kubectl apply -f deployment.yml
+4. kubectl get deployments
+5. kubectl get pods
+6. kubectl apply -f service.yml
+7. kubectl scale deployment <imagename> --replicas=5
+8. kubectl get pods
+9. kubectl scale deployment <imagename> --replicas=2
+10. kubectl get pods
+11. kubectl delete pod <imagename_OF_newly_created_pods>
+12. kubectl get pods
+13. kubectl get endpoints <imagename>
+14. kubectl describe service <imagename>
+        
